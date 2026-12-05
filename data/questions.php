@@ -13,18 +13,21 @@
 return [
     // ================= PERCABANGAN =================
     [
-        'topic' => 'percabangan',
+        'topic' => 'Contoh Soal',
         'title' => 'if - else if - else',
         'question' => 'Apa yang dicetak oleh program ini?',
         'code' => <<<'CODE'
-        
-Apa nama lain dari Riyadi?;
+         
+Siapa yang paling ganteng di kelompok ini?
 
 CODE,
-        'options' => ['Adit', 'Bayu', 'Cindi', 'Bagas'],
-        'answer' =>0,
-        'explanation' => '75 >= 80 salah, jadi lanjut ke kondisi berikutnya. 75 >= 70 benar, maka echo "B" dijalankan dan sisa cabang (else) dilewati.',
+        'options' => ['Adit', 'Alvan', 'Nana', 'Fauzan'],
+        'answer' =>3,
+        'explanation' => 'Karena fauzan yang paling dermawan, lemah lembut dan baik hati nya.',
     ],
+
+
+
     [
         'topic' => 'percabangan',
         'title' => 'Operator logika AND',
