@@ -92,21 +92,59 @@
         Object.assign(player, { x: 30, y: GROUND_Y - player.h, vx: 0, vy: 0, onGround: true, dir: 1 });
     }
 
+    
     async function onBlockHit(block) {
-        if (state !== 'playing') return;
+        if (state !== 'playing') {
+            return;
+        }
+
         state = 'locked';
         block.bump = 1;
-        const r = await api('answer', { choice: block.index });
-        if (r.error) { alert(r.error); state = 'playing'; return; }
+
+        const r = await api('answer', {
+            choice: block.index
+        });
+
+        if (r.error) {
+            alert(r.error);
+            state = 'playing';
+            return;
+        }
 
         lastResult = r;
-        blocks.forEach((b) => { b.status = b.index === r.correctIndex ? 'correct' : (b === block ? 'wrong' : 'idle'); });
-        burst(block.x + block.w / 2, block.y + block.h, r.correct ? '#22c55e' : '#ef4444');
-        el.lives.textContent = '♥'.repeat(Math.max(0, r.lives)) || '-';
-        el.score.textContent = `Skor ${r.score}`;
 
-        setTimeout(() => showFeedback(r), 650);
+        if (block.index === r.correctIndex) {
+            block.status = 'correct';
+        } 
+        else {
+            block.status = 'wrong';
+        }
+
+        if (r.correct) {
+            burst(
+                block.x + block.w / 2,
+                block.y + block.h,
+                '#22c55e'
+            );
+        } 
+        else if (r.wrong){
+            burst(
+                block.x + block.w / 2,
+                block.y + block.h,
+                '#ef4444'
+            );
+        }
+
+        el.lives.textContent =
+            '♥'.repeat(Math.max(0, r.lives)) || '-';
+
+        el.score.textContent = 'Skor ' + r.score;
+
+        setTimeout(function () {
+            showFeedback(r);
+        }, 650);
     }
+
 
     function showFeedback(r) {
         state = 'feedback';
